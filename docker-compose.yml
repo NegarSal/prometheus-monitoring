@@ -1,3 +1,4 @@
+
 services:
   prometheus:
     image: prom/prometheus:latest
@@ -5,7 +6,7 @@ services:
     ports:
       - "9090:9090"
     volumes:
-      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./prometheus:/etc/prometheus:ro
     restart: unless-stopped
 
   node-exporter:
@@ -19,3 +20,4 @@ services:
     volumes:
       - "/:/host:ro,rslave"
     restart: unless-stopped
+

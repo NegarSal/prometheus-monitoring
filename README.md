@@ -25,7 +25,9 @@ prometheus-monitoring/
 ├── .gitignore
 ├── README.md
 └── prometheus/
-    └── prometheus.yml
+    ├── prometheus.yml
+    └── rules/
+        └── alert-rules.yml
 ```
 
 ## Getting Started
@@ -54,31 +56,16 @@ docker compose ps
 - Prometheus: http://localhost:9090
 - Node Exporter Metrics: http://localhost:9100/metrics
 
-## Example PromQL Queries
+## Alerting
 
-Check target availability:
+Configured a Prometheus alert rule to detect high memory usage.
 
-```promql
-up
-```
+- **Alert name:** `HighMemoryUsage`
+- **Condition:** Memory usage above 90%
+- **Duration:** 2 minutes
+- **Severity:** Warning
 
-Check total system memory:
-
-```promql
-node_memory_MemTotal_bytes
-```
-
-Check CPU idle time:
-
-```promql
-node_cpu_seconds_total{mode="idle"}
-```
-
-Calculate memory usage percentage:
-
-```promql
-100 * (1 - node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes)
-```
+The alert transitions through Inactive, Pending, and Firing states based on the configured condition.
 
 ## Project Status
 
@@ -86,5 +73,5 @@ Calculate memory usage percentage:
 - [x] Run Node Exporter
 - [x] Configure Prometheus scrape targets
 - [x] Query Linux system metrics using PromQL
-- [ ] Configure Prometheus alerting rules
+- [x] Configure Prometheus alerting rules
 - [ ] Integrate Grafana dashboards
