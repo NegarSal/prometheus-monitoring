@@ -1,4 +1,3 @@
-
 services:
   prometheus:
     image: prom/prometheus:latest
@@ -21,3 +20,14 @@ services:
       - "/:/host:ro,rslave"
     restart: unless-stopped
 
+  grafana:
+    image: grafana/grafana:latest
+    container_name: grafana
+    ports:
+      - "3000:3000"
+    volumes:
+      - grafana-data:/var/lib/grafana
+    restart: unless-stopped
+
+volumes:
+  grafana-data:

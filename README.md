@@ -1,6 +1,6 @@
-# Prometheus Monitoring
+# Prometheus & Grafana Monitoring
 
-A monitoring project using Prometheus and Node Exporter to collect and monitor Linux system metrics.
+A monitoring project built with Prometheus, Node Exporter, and Grafana to collect, visualize, and monitor Linux system metrics.
 
 ## Technologies
 
@@ -8,12 +8,14 @@ A monitoring project using Prometheus and Node Exporter to collect and monitor L
 - Docker Compose
 - Prometheus
 - Node Exporter
+- Grafana
 - PromQL
 
 ## Architecture
 
 - **Prometheus:** Collects and stores metrics as time series data.
-- **Node Exporter:** Exposes Linux system metrics such as CPU, memory, filesystem, and network statistics.
+- **Node Exporter:** Exposes Linux system metrics, including CPU, memory, filesystem, and network statistics.
+- **Grafana:** Visualizes metrics collected by Prometheus through dashboards and provides alerting capabilities.
 
 Prometheus scrapes metrics from Node Exporter every 15 seconds.
 
@@ -53,10 +55,23 @@ docker compose ps
 
 ## Access Services
 
-- Prometheus: http://localhost:9090
-- Node Exporter Metrics: http://localhost:9100/metrics
+- **Prometheus:** http://localhost:9090
+- **Node Exporter Metrics:** http://localhost:9100/metrics
+- **Grafana:** http://localhost:3000
+
+## Monitoring Dashboard
+
+Created a Grafana dashboard named `Linux System Monitoring` with the following panels:
+
+- CPU Usage (%)
+- Memory Usage (%)
+- Disk Usage (%)
+
+Grafana uses Prometheus as its data source to visualize Linux system metrics.
 
 ## Alerting
+
+### Prometheus Alerting
 
 Configured a Prometheus alert rule to detect high memory usage.
 
@@ -65,7 +80,14 @@ Configured a Prometheus alert rule to detect high memory usage.
 - **Duration:** 2 minutes
 - **Severity:** Warning
 
-The alert transitions through Inactive, Pending, and Firing states based on the configured condition.
+### Grafana Alerting
+
+Created a Grafana alert rule to monitor high CPU usage.
+
+- **Alert name:** `HighCPUUsage`
+- **Condition:** CPU usage above 80%
+- **Pending period:** 2 minutes
+- **Evaluation interval:** 1 minute
 
 ## Project Status
 
@@ -74,4 +96,6 @@ The alert transitions through Inactive, Pending, and Firing states based on the 
 - [x] Configure Prometheus scrape targets
 - [x] Query Linux system metrics using PromQL
 - [x] Configure Prometheus alerting rules
-- [ ] Integrate Grafana dashboards
+- [x] Integrate Grafana with Prometheus
+- [x] Create a Linux system monitoring dashboard
+- [x] Configure Grafana alert rules
